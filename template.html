@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>(留)软件2519 · 成绩查询</title>
+<style>
+:root{
+  --ground:#14140F;
+  --ground-2:#1D1D16;
+  --grid:rgba(255,255,255,.04);
+  --paper:#F7F7F4;
+  --paper-2:#FFFFFF;
+  --ink:#16150F;
+  --ink-2:#57564C;
+  --ink-3:#8B8A7E;
+  --rule:#DEDDD6;
+  --rule-2:#EDECE7;
+  --seal:#C1272D;
+  --seal-tint:rgba(193,39,45,.09);
+  --doc:"Songti SC","SimSun","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --ui:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100dvh;
+  background-color:var(--ground);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--paper);
+  font-family:var(--ui);
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px;border-radius:2px}
+.eyebrow{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;
+}
+.hide{display:none !important}
+
+/* ── login ─────────────────────────────────────── */
+.gate{
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:32px 22px calc(32px + env(safe-area-inset-bottom));
+}
+.gate-in{width:100%;max-width:360px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gate .eyebrow{color:rgba(247,247,244,.42)}
+.gate-title{
+  font-family:var(--doc);font-size:40px;line-height:1.06;margin:10px 0 0;
+  font-weight:400;letter-spacing:.02em;
+}
+.gate-sub{
+  margin:8px 0 0;font-size:12.5px;color:rgba(247,247,244,.44);letter-spacing:.04em;
+}
+.gate-rule{height:2px;background:var(--seal);width:34px;margin:22px 0 26px}
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-size:11px;letter-spacing:.09em;font-weight:600;
+  color:rgba(247,247,244,.52);margin-bottom:7px;text-transform:uppercase;
+}
+.field label em{font-style:normal;color:rgba(247,247,244,.3);letter-spacing:0;text-transform:none;font-weight:400}
+.field input{
+  width:100%;padding:13px 14px;border:1px solid rgba(247,247,244,.16);
+  background:var(--ground-2);color:var(--paper);border-radius:3px;
+  font-family:var(--mono);font-size:15px;letter-spacing:.04em;
+}
+.field input::placeholder{color:rgba(247,247,244,.22)}
+.field input:focus{border-color:rgba(247,247,244,.4);outline:none}
+.field input:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+#pw{font-family:var(--ui);letter-spacing:.02em}
+.go{
+  width:100%;margin-top:10px;padding:14px;border:0;border-radius:3px;
+  background:var(--seal);color:#fff;font-family:var(--ui);font-size:14px;
+  font-weight:600;letter-spacing:.08em;cursor:pointer;
+  transition:background .16s,transform .16s;
+}
+.go:hover{background:#A81F25}
+.go:active{transform:translateY(1px)}
+.go[disabled]{opacity:.55;cursor:progress}
+.err{
+  margin:14px 0 0;font-size:12.5px;line-height:1.55;color:#F08A80;
+  border-left:2px solid var(--seal);padding-left:11px;
+}
+.err:empty{display:none}
+.gate-foot{
+  margin:26px 0 0;font-size:11px;line-height:1.7;color:rgba(247,247,244,.28);
+}
+
+/* ── paper ─────────────────────────────────────── */
+.stage{padding:26px 16px calc(46px + env(safe-area-inset-bottom))}
+.sheet{
+  max-width:760px;margin:0 auto;background:var(--paper);color:var(--ink);
+  padding:34px 24px 30px;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(0,0,0,.5),0 24px 60px -18px rgba(0,0,0,.7);
+  animation:lift .55s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:14px}
+.masthead .eyebrow{color:var(--seal)}
+.sheet-title{
+  font-family:var(--doc);font-weight:400;font-size:26px;line-height:1.2;
+  margin:8px 0 3px;letter-spacing:.03em;
+}
+.sheet-title-en{font-size:11px;color:var(--ink-3);letter-spacing:.05em;line-height:1.5}
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));
+  gap:12px 18px;padding:15px 0;border-bottom:1px solid var(--rule);
+}
+.meta div{min-width:0}
+.meta dt{font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;font-weight:600}
+.meta dd{
+  margin:4px 0 0;font-size:14px;font-family:var(--doc);
+  overflow-wrap:anywhere;line-height:1.35;
+}
+.meta dd.id{font-family:var(--mono);letter-spacing:.03em;font-size:13.5px}
+
+.tiles{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:22px 0 4px;
+}
+.tile{background:var(--paper-2);padding:14px 13px}
+.tile .k{font-size:9.5px;letter-spacing:.13em;color:var(--ink-3);text-transform:uppercase;font-weight:600}
+.tile .v{
+  font-family:var(--doc);font-size:27px;line-height:1.1;margin-top:6px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.tile .v small{font-size:13px;color:var(--ink-3)}
+.tile .n{font-size:10.5px;color:var(--ink-3);margin-top:3px}
+
+.sec{margin-top:30px}
+.sec-h{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-bottom:1.5px solid var(--ink);padding-bottom:7px;margin-bottom:2px;
+}
+.sec-h h3{font-family:var(--doc);font-weight:400;font-size:16px;margin:0;letter-spacing:.04em}
+.sec-h .src{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;white-space:nowrap;font-weight:600}
+
+.row{
+  display:grid;grid-template-columns:1fr auto auto;
+  gap:4px 16px;align-items:baseline;
+  padding:12px 0 9px;position:relative;
+}
+.row + .row{border-top:1px solid var(--rule-2)}
+.row .cn{font-family:var(--doc);font-size:15.5px;line-height:1.3;letter-spacing:.02em}
+.row .cr{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .sc{
+  font-family:var(--doc);font-size:21px;font-variant-numeric:tabular-nums;
+  min-width:44px;text-align:right;line-height:1;
+}
+.row .sub{
+  grid-column:1/-1;font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;
+  display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:1px;
+}
+.tag{
+  font-size:9.5px;letter-spacing:.08em;padding:1.5px 5px;border-radius:2px;
+  border:1px solid currentColor;font-weight:600;
+}
+.tag.warn{color:var(--seal)}
+.row.fail .sc{color:var(--seal)}
+.bar{grid-column:1/-1;height:2px;background:var(--rule-2);margin-top:7px;overflow:hidden}
+.bar i{
+  display:block;height:100%;background:var(--ink-3);
+  transform-origin:left;animation:draw .6s cubic-bezier(.2,.7,.3,1) both;
+}
+.row.fail .bar i{background:var(--seal)}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.term{
+  font-family:var(--doc);font-size:12px;letter-spacing:.1em;color:var(--ink-2);
+  background:var(--seal-tint);padding:6px 10px;margin:16px 0 0;
+}
+.totals{
+  margin-top:16px;padding:12px 13px;background:var(--paper-2);
+  border:1px solid var(--rule);display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:11px;
+}
+.totals div{min-width:0}
+.totals dt{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;font-weight:600}
+.totals dd{
+  margin:3px 0 0;font-family:var(--doc);font-size:15px;
+  font-variant-numeric:tabular-nums;
+}
+.note{
+  margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--ink-3);
+  border-left:2px solid var(--rule);padding-left:9px;
+}
+
+/* ── seal ──────────────────────────────────────── */
+.sealbox{
+  margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+}
+.sealbox p{margin:0;font-size:10px;line-height:1.7;color:var(--ink-3);max-width:60ch}
+.chop{
+  flex:none;width:118px;height:118px;margin:-8px -2px -6px 0;
+  animation:stamp .5s cubic-bezier(.3,1.5,.5,1) .5s both;
+}
+@keyframes stamp{
+  from{opacity:0;transform:scale(1.7) rotate(-19deg)}
+  to{opacity:.86;transform:scale(1) rotate(-7deg)}
+}
+
+/* ── bar ───────────────────────────────────────── */
+.actions{
+  max-width:760px;margin:16px auto 0;display:flex;gap:8px;justify-content:flex-end;
+}
+.btn{
+  padding:9px 15px;border:1px solid rgba(247,247,244,.2);background:transparent;
+  color:rgba(247,247,244,.72);border-radius:3px;font-family:var(--ui);
+  font-size:11.5px;letter-spacing:.08em;font-weight:600;cursor:pointer;
+  transition:border-color .16s,color .16s;
+}
+.btn:hover{border-color:rgba(247,247,244,.5);color:var(--paper)}
+
+@media(min-width:620px){
+  .stage{padding:44px 24px 70px}
+  .sheet{padding:44px 46px 38px}
+  .sheet-title{font-size:31px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .tile{padding:16px 15px}
+  .row{grid-template-columns:1fr auto 90px auto;gap:4px 20px}
+  .row .sub{grid-column:2/3;margin-top:0;justify-content:flex-end}
+  .row .bar{grid-column:1/-1}
+  .chop{width:136px;height:136px}
+}
+@media print{
+  body{background:#fff}
+  .stage{padding:0}
+  .actions,.gate{display:none}
+  .sheet{box-shadow:none;max-width:none;padding:0}
+  .chop,.bar i,.sheet{animation:none}
+  .chop{opacity:.86;transform:rotate(-7deg)}   /* animation:none would print it upright + fully opaque */
+  .row{break-inside:avoid}
+  .sec{break-inside:auto}
+  .tile,.totals{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
+  .chop{opacity:.86;transform:rotate(-7deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ login ══ -->
+<main class="gate" id="gate">
+  <div class="gate-in">
+    <p class="eyebrow">(留)软件2519 · 国际教育学院</p>
+    <h1 class="gate-title">成绩查询</h1>
+    <p class="gate-sub">Look up your 2025–2026 results</p>
+    <div class="gate-rule"></div>
+
+    <div class="field">
+      <label for="sid">学号 <em>— Student ID</em></label>
+      <input id="sid" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="250922D000">
+    </div>
+    <div class="field">
+      <label for="pw">姓名 <em>— Full name, as printed on your transcript</em></label>
+      <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="••••••••••••">
+    </div>
+
+    <button class="go" id="go">查询 · LOOK UP</button>
+    <p class="err" id="err" role="alert" aria-live="assertive"></p>
+
+    <p class="gate-foot">
+      26 名同学 · 2025–2026 学年 · 第 1、2 学期<br>
+      你只能看到自己的成绩。You can only see your own results.
+    </p>
+  </div>
+</main>
+
+<!-- ══ result ══ -->
+<main class="stage hide" id="stage">
+  <article class="sheet" id="sheet"></article>
+  <div class="actions">
+    <button class="btn" id="print">打印 · PRINT</button>
+    <button class="btn" id="out">退出 · SIGN OUT</button>
+  </div>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="inky">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<script>
+const DB = /*__DATA__*/;
+
+const $ = s => document.querySelector(s);
+const enc = new TextEncoder();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toUpperCase();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function sha256hex(str){
+  const h = await crypto.subtle.digest('SHA-256', enc.encode(str));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function unlock(id, name){
+  const idn = norm(id);
+  const rec = DB.r[(await sha256hex(idn)).slice(0,16)];
+  if(!rec) return null;
+  const km = await crypto.subtle.importKey('raw', enc.encode(idn + '\u001f' + norm(name)), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:b64(rec.s), iterations:DB.it, hash:'SHA-256'},
+    km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  try{
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(rec.iv)}, key, b64(rec.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }catch(e){ return null; }
+}
+
+/* ── render ── */
+const isNum = v => /^\d+(\.\d+)?$/.test(String(v));
+const passed = v => isNum(v) && parseFloat(v) >= 60;
+
+function courseRow(c, i){
+  const fail = !passed(c.score);
+  const pct = isNum(c.score) ? Math.max(0, Math.min(100, parseFloat(c.score))) : 0;
+  const resit = c.attempt !== '初修';
+  return `<div class="row${fail ? ' fail' : ''}">
+    <div class="cn">${esc(c.name)}</div>
+    <div class="sub">
+      <span>${esc(c.type)} · ${esc(c.attempt)}</span>
+      ${resit ? '<span class="tag warn">'+esc(c.attempt)+'</span>' : ''}
+      ${fail ? '<span class="tag warn">未通过 NOT PASSED</span>' : ''}
+    </div>
+    <div class="cr">${esc(c.credits)} 学分</div>
+    <div class="sc">${esc(c.score)}</div>
+    <div class="bar"><i style="width:${pct}%;animation-delay:${.35 + i*.035}s"></i></div>
+  </div>`;
+}
+
+function chop(date){
+  return `<svg class="chop" viewBox="0 0 120 120" role="img" aria-label="非官方查询件 unofficial lookup copy">
+    <g filter="url(#inky)" fill="none" stroke="#C1272D">
+      <circle cx="60" cy="60" r="55" stroke-width="3.4"/>
+      <circle cx="60" cy="60" r="49" stroke-width="1"/>
+      <path id="arc" d="M 18.5,60 A 41.5,41.5 0 0 1 101.5,60" />
+    </g>
+    <g filter="url(#inky)" fill="#C1272D">
+      <use href="#arc" fill="none"/>
+      <text font-size="11.5" font-weight="700" letter-spacing="1.6"
+            font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+        <textPath href="#arc" startOffset="50%" text-anchor="middle">成绩查询 · (留)软件2519</textPath>
+      </text>
+      <text x="60" y="64" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1"
+            font-family="'Songti SC','SimSun',serif">非官方</text>
+      <text x="60" y="83" text-anchor="middle" font-size="9" letter-spacing=".6"
+            font-family="ui-monospace,monospace">${esc(date)}</text>
+      <rect x="34" y="70" width="52" height="1"/>
+    </g>
+  </svg>`;
+}
+
+function render(s){
+  const r = s.ranking;
+  // The sheet rounds to 1dp and the transcript to 2dp, so only flag a real gap,
+  // not a rounding artefact. A real gap only happens when a course was failed:
+  // the ranking sheet scores failed courses as 0, the transcript uses the mark.
+  const diff = Math.abs(parseFloat(r.avgCreditScore) - parseFloat(s.avgCreditScore)) > 0.15;
+  const today = new Date().toISOString().slice(0,10);
+  const nCourses = s.semesters.reduce((a,x) => a + x.courses.length, 0);
+
+  const tile = (k, v, n) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
+  const dl = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+
+  $('#sheet').innerHTML = `
+  <header class="masthead">
+    <p class="eyebrow">Nanjing Vocational University of Industry Technology</p>
+    <h2 class="sheet-title">南京工业职业技术大学 · 成绩单</h2>
+    <p class="sheet-title-en">Academic transcript &amp; class ranking · 2025–2026</p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>学号 ID</dt><dd class="id">${esc(s.id)}</dd></div>
+    <div><dt>姓名 Name</dt><dd>${esc(s.name)}</dd></div>
+    <div><dt>班级 Class</dt><dd>${esc(s.class)}</dd></div>
+    <div><dt>专业 Major</dt><dd>${esc(s.major)}</dd></div>
+    <div><dt>学院 College</dt><dd>${esc(s.college)}</dd></div>
+    <div><dt>年级 Grade</dt><dd>${esc(s.grade)}</dd></div>
+  </dl>
+
+  <div class="tiles">
+    ${tile('平均分数 Average', esc(s.avgScore), esc(nCourses) + ' 门必修课 · ' + esc(s.totalHours) + ' 学时')}
+    ${tile('平均学分绩点 GPA', esc(s.avgGpa), '满分 5.0 · out of 5.0')}
+    ${tile('班级排名 Class rank', esc(r.classRank) + ' <small>/ ' + esc(s.classSize) + '</small>', '专业排名 ' + esc(r.majorRank))}
+    ${tile('获得总学分 Credits', esc(r.creditsEarned) + ' <small>/ ' + esc(s.totalCredits) + '</small>', r.coursesFailed > 0 ? '<span style="color:var(--seal)">' + esc(r.coursesFailed) + ' 门未通过</span>' : '全部通过 all passed')}
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><h3>课程成绩</h3><span class="src">来源 · 成绩单</span></div>
+    ${s.semesters.map(sem => `
+      <p class="term">${esc(sem.term)}</p>
+      ${sem.courses.map(courseRow).join('')}
+    `).join('')}
+    <dl class="totals">
+      ${dl('总学时数 Hours', s.totalHours)}
+      ${dl('总学分数 Credits', s.totalCredits)}
+      ${dl('平均分数 Avg', s.avgScore)}
+      ${dl('平均学分成绩 Wtd avg', s.avgCreditScore)}
+      ${dl('平均学分绩点 GPA', s.avgGpa)}
+    </dl>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h3>成绩排名</h3><span class="src">来源 · 排名表</span></div>
+    <dl class="totals" style="margin-top:14px">
+      ${dl('排名 Rank', r.rank + ' / ' + s.classSize)}
+      ${dl('班级排名 Class', r.classRank)}
+      ${dl('专业排名 Major', r.majorRank)}
+      ${dl('修读门数 Taken', r.coursesTaken)}
+      ${dl('未通过门数 Failed', r.coursesFailed)}
+      ${dl('获得总学分 Earned', r.creditsEarned)}
+      ${dl('平均分 Avg', r.avgScore)}
+      ${dl('绩点 Points', r.gradePoints)}
+      ${dl('平均学分成绩 Wtd avg', r.avgCreditScore)}
+      ${dl('平均学分绩点 GPA', r.avgCreditGpa)}
+      ${r.note ? dl('备注 Note', r.note) : ''}
+    </dl>
+    ${diff ? `<p class="note">两份文件的「平均学分成绩」不同：排名表 ${esc(r.avgCreditScore)}，成绩单 ${esc(s.avgCreditScore)}。排名表把未通过的课程按 0 分计入，成绩单按实际分数计入。此处如实显示两者。<br>
+      The two documents weight failed courses differently — the ranking sheet counts them as 0, the transcript uses the mark you got. Both figures are shown exactly as issued.</p>` : ''}
+  </section>
+
+  <div class="sealbox">
+    <p>本页由 ${esc(s.class)} 同学自建，数据来自教务处 ${esc(s.printDate)} 导出的成绩单与排名表。非官方文件，正式成绩以教务处为准。<br>
+    Student-built lookup tool. Data exported by the Academic Affairs Office on ${esc(s.printDate)}. Not an official document.</p>
+    ${chop(today)}
+  </div>`;
+}
+
+/* ── wire up ── */
+async function submit(){
+  const err = $('#err'), go = $('#go');
+  const id = $('#sid').value, pw = $('#pw').value;
+  err.textContent = '';
+
+  if(!window.isSecureContext || !crypto.subtle){
+    err.innerHTML = '此页面需要 HTTPS 才能解密。<br>This page needs HTTPS (or localhost) to decrypt. Open it from your GitHub Pages URL, or run <code>python -m http.server</code> — not by double-clicking the file.';
+    return;
+  }
+  if(!id.trim() || !pw.trim()){
+    err.textContent = '请填写学号和姓名。Enter both your student ID and your full name.';
+    return;
+  }
+
+  go.disabled = true; go.textContent = '查询中… LOOKING UP';
+  try{
+    const s = await unlock(id, pw);
+    if(!s){
+      err.innerHTML = '学号或姓名不匹配。<br>That ID and name don’t match. Check your 学号 on your student card, and type your name exactly as it appears on the transcript.';
+      return;
+    }
+    render(s);
+    $('#gate').classList.add('hide');
+    $('#stage').classList.remove('hide');
+    $('#sheet').setAttribute('tabindex','-1');
+    $('#sheet').focus();
+    window.scrollTo(0,0);
+  }catch(e){
+    err.textContent = '查询失败，请刷新重试。Lookup failed — refresh and try again.';
+  }finally{
+    go.disabled = false; go.textContent = '查询 · LOOK UP';
+  }
+}
+
+$('#go').addEventListener('click', submit);
+['#sid','#pw'].forEach(s => $(s).addEventListener('keydown', e => { if(e.key === 'Enter') submit(); }));
+$('#print').addEventListener('click', () => window.print());
+$('#out').addEventListener('click', () => {
+  $('#sheet').innerHTML = '';
+  $('#sid').value = ''; $('#pw').value = '';
+  $('#stage').classList.add('hide');
+  $('#gate').classList.remove('hide');
+  $('#sid').focus();
+});
+</script>
+</body>
+</html>

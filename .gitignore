@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+#  NEVER commit the raw grade exports. They contain every
+#  student's results in plaintext. index.html is encrypted and
+#  safe to publish; these are not.
+# ─────────────────────────────────────────────────────────────
+*.pdf
+*.xlsx
+*.xls
+*.csv
+passwords*
+roster*
+
+# scratch
+__pycache__/
+*.pyc
+.DS_Store
